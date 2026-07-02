@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis de Órdenes de Venta</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="title-block">
+    <div class="tag">Panel de análisis</div>
+    <h1>Órdenes de venta</h1>
+    <p>Carga tu archivo Excel y filtra por hora, fecha, vendedor o división comercial.</p>
+  </div>
+  <div class="upload-zone">
+    <span id="fileName"></span>
+    <label class="upload-btn" for="fileInput">Cargar Excel</label>
+    <input type="file" id="fileInput" accept=".xlsx,.xls">
+  </div>
+</header>
+
+<main>
+  <div id="emptyState">
+    <div class="big">Ningún archivo cargado todavía</div>
+    <div>Haz clic en "Cargar Excel" y selecciona tu archivo de órdenes de venta (.xlsx)</div>
+  </div>
+
+  <div id="dashboard">
+    <div class="filters">
+      <div class="field">
+        <label>Vendedor</label>
+        <select id="fVendedor"><option value="">Todos</option></select>
+      </div>
+      <div class="field">
+        <label>División comercial</label>
+        <select id="fDivision"><option value="">Todas</option></select>
+      </div>
+      <div class="field">
+        <label>Día</label>
+        <input type="date" id="fDia">
+      </div>
+      <div class="field">
+        <label>Año</label>
+        <select id="fAnio"><option value="">Todos</option></select>
+      </div>
+      <button class="reset" id="btnReset">Limpiar filtros</button>
+    </div>
+
+    <div class="mosaic-panel">
+      <div class="mosaic-head">
+        <label>Franja horaria <span class="hint">(elige una o varias)</span></label>
+        <button class="clear-mini" id="clearHora">Limpiar</button>
+      </div>
+      <div class="mosaic" id="fHoraMosaic"></div>
+    </div>
+
+    <div class="mosaic-panel">
+      <div class="mosaic-head">
+        <label>Meses <span class="hint">(elige uno o varios)</span></label>
+        <button class="clear-mini" id="clearMes">Limpiar</button>
+      </div>
+      <div class="mosaic" id="fMesMosaic"></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Pedidos</div>
+        <div class="value" id="kpiPedidos">0</div>
+        <div class="sub" id="kpiPedidosSub">de 0 totales</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total ventas</div>
+        <div class="value" id="kpiTotal">$0</div>
+        <div class="sub" id="kpiTotalSub">suma columna Total</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Ticket promedio</div>
+        <div class="value" id="kpiTicket">$0</div>
+        <div class="sub">por pedido filtrado</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:22px;">
+      <h3>Detalle de pedidos <span class="count" id="tblCount"></span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Referencia</th>
+              <th>Fecha pedido</th>
+              <th>Hora</th>
+              <th>Cliente</th>
+              <th>Vendedor</th>
+              <th>División</th>
+              <th>Sitio web</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+      <footer class="note">Mostrando hasta 500 filas filtradas. Usa los filtros para acotar la vista.</footer>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Pedidos por franja horaria <span class="count" id="horaCount"></span></h3>
+        <div class="bars" id="horaBars"></div>
+      </div>
+      <div class="panel">
+        <h3>Top vendedores <span class="count" id="vendCount"></span></h3>
+        <div class="bars" id="vendBars"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
